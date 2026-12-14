@@ -1,0 +1,155 @@
+/* mobile-only.css: the phone layout on every device.
+   Phones fill the screen; tablets and desktops show the same
+   phone-width view (max 430px) centered, with the background filling the rest.
+   Loaded after the inline styles in index.html so it wins the cascade. */
+
+html {
+  background: #0b1220;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0 !important;
+  overflow-x: hidden;
+  background: #0b1220 !important;
+}
+
+/* Phone-width column, centered */
+#injectorApp {
+  max-width: 430px !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+  padding-top: calc(8px + env(safe-area-inset-top, 0px)) !important;
+  padding-right: calc(16px + env(safe-area-inset-right, 0px)) !important;
+  padding-bottom: 24px !important;
+  padding-left: calc(16px + env(safe-area-inset-left, 0px)) !important;
+  overflow-x: hidden;
+}
+
+#pageFooter {
+  max-width: 430px !important;
+  width: calc(100% - 16px) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  margin-bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+  box-sizing: border-box !important;
+  overflow-wrap: anywhere;
+}
+
+/* Single column stack at every viewport width (the max-width: 860px rules, applied always) */
+#injectorApp .layout { flex-direction: column !important; gap: 16px !important; align-items: stretch !important; }
+#injectorApp .col-left,
+#injectorApp .col-right { width: 100% !important; flex-basis: auto !important; min-width: 0 !important; }
+#injectorApp .topbar { font-size: .8em !important; flex-wrap: wrap; }
+#injectorApp .img-frame { min-height: 280px !important; }
+#injectorApp .ticks { font-size: .66em !important; }
+#injectorApp .spacer-preview { font-size: .76em !important; -webkit-overflow-scrolling: touch; max-width: 100%; }
+#injectorApp .img-badge { font-size: .66em !important; max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+#injectorApp img,
+#injectorApp video,
+#injectorApp pre { max-width: 100%; }
+
+/* Inputs at 16px or larger so iOS Safari does not zoom in on focus */
+#injectorApp input,
+#injectorApp select,
+#injectorApp textarea,
+#injectorApp .prompt-box,
+#injectorApp .form-input,
+#injectorApp .preset-row select {
+  font-size: 16px !important;
+}
+
+/* Tap targets at least 44px tall */
+#injectorApp button,
+#injectorApp select,
+#injectorApp .form-input,
+#injectorApp .topbar-mascot,
+#injectorApp .pip-btn,
+#injectorApp .static-link,
+#injectorApp .hf-open-btn,
+#pageFooter .foot-btn {
+  min-height: 44px;
+  box-sizing: border-box;
+}
+#injectorApp .topbar-mascot,
+#injectorApp .pip-btn,
+#injectorApp .static-link,
+#injectorApp .hf-open-btn,
+#pageFooter .foot-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#injectorApp .hf-pip {
+  width: 44px !important;
+  height: 44px !important;
+}
+#injectorApp .quick-gear {
+  min-width: 44px;
+  min-height: 44px;
+}
+#injectorApp #slashLevel {
+  min-height: 44px;
+}
+#injectorApp .switch {
+  width: 52px;
+  min-width: 52px;
+  height: 30px;
+  margin-top: 7px;
+  margin-bottom: 7px;
+}
+/* Invisible vertical extension so the switch tap area is 44px tall */
+#injectorApp .switch::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -7px;
+  bottom: -7px;
+}
+#injectorApp .switch .knob {
+  width: 24px;
+  height: 24px;
+}
+#injectorApp .switch input:checked + .track .knob {
+  left: 25px;
+}
+#injectorApp .toggle-row {
+  min-height: 44px;
+}
+#injectorApp .readaloud-row audio {
+  height: 44px;
+}
+#injectorApp .hf-details summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+#injectorApp .quick-edit-color input {
+  width: 48px !important;
+  height: 44px !important;
+}
+#injectorApp .tldr-link,
+#injectorApp .tldr-close,
+#injectorApp .hf-help-link,
+#injectorApp .quick-restore-file a,
+#pageFooter a {
+  display: inline-block;
+  padding: 12px 6px;
+  min-width: 44px;
+  box-sizing: border-box;
+  text-align: center;
+  line-height: 20px;
+}
+#pageFooter .foot-btn {
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+}
+
+/* Keep the quick button rows inside the phone width */
+#injectorApp .quick-edit-btnrow { grid-template-columns: repeat(2, 1fr) !important; }
+#injectorApp .quick-edit-btnrow .backup-button { margin: 0; }
